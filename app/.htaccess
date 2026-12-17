@@ -1,0 +1,4 @@
+AddType text/javascript .js .mjs
+AddType application/wasm .wasm
+Options -Indexes
+

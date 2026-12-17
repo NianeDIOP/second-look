@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Look pet photos</title>
+<meta name="description" content="Give a photo pack to a pet that may wait a long time for a home.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b7672'/%3E%3Cpath d='M6 12V6h6M20 6h6v6M26 20v6h-6M12 26H6v-6' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23ffd45c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#help"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11V4h7M21 4h7v7M28 21v7h-7M11 28H4v-7" fill="none" stroke="currentColor" stroke-width="2.8"/><circle cx="16" cy="16" r="5" fill="#ffd45c"/></svg>Second Look</a>
+  <nav aria-label="Main"><a href="#help">Pets to help</a><a href="#check">Check a listing</a><a href="#money">Where money goes</a></nav>
+</header>
+<p class="demo">Demo: the pets shown are fictional and every payment is simulated.</p>
+
+<main>
+<section id="help">
+  <div id="feature" class="feature"></div>
+  <div class="inner">
+    <div class="bar">
+      <h2>More pets to help</h2>
+      <div class="seg" role="group" aria-label="Filter by animal"><button data-filter="0" aria-pressed="true">All</button><button data-filter="1" aria-pressed="false">Dogs</button><button data-filter="2" aria-pressed="false">Cats</button></div>
+    </div>
+    <div id="wall" class="wall"></div>
+    <p class="small">Estimates come from a model trained on 14,993 past PetFinder.my listings. For the fictional pets, it assumes an average photo. An estimate describes similar past listings. It does not decide what happens to this pet.</p>
+  </div>
+</section>
+
+<section id="check" hidden>
+  <div class="inner">
+    <h1>Check your listing</h1>
+    <p class="lead">Free. Your photos stay on this device.</p>
+    <div class="cols">
+      <form id="form" novalidate>
+        <fieldset><legend>Photos</legend>
+          <label class="drop" id="drop"><input type="file" id="files" accept="image/*" multiple><b>Choose photos</b><span>or drop them here, up to 10</span></label>
+          <p id="photoMsg" class="msg" role="status"></p>
+          <div id="thumbs" class="thumbs"></div>
+        </fieldset>
+        <fieldset><legend>The pet</legend><div class="grid" id="mainFields"></div></fieldset>
+        <details><summary>More details</summary><div class="grid" id="moreFields"></div></details>
+      </form>
+      <aside id="result" class="result"></aside>
+    </div>
+  </div>
+</section>
+
+<section id="money" hidden><div class="inner" id="ledger"></div></section>
+</main>
+
+<footer><p>Second Look is a prototype for the PetFinder.my AI Fur Good hackathon. It is not run by PetFinder.my and sends no requests to its site.</p></footer>
+
+<dialog id="pay" aria-labelledby="payTitle"></dialog>
+<dialog id="pack" aria-labelledby="packTitle"></dialog>
+<dialog id="ask" aria-labelledby="askTitle"></dialog>
+
+<script src="js/model.js"></script>
+<script src="js/pets.js"></script>
+<script src="js/pack.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

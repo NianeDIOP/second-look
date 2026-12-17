@@ -1,0 +1,18 @@
+# Python 3.12. Install PyTorch from the CPU index:
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+lightgbm==4.7.0
+scikit-learn==1.9.1
+pandas==3.0.6
+numpy==2.5.2
+scipy==1.18.1
+torch==2.14.1
+torchvision==0.29.2
+joblib==1.6.0
+pillow==12.3.0
+# export to the browser (src/export_web.py)
+onnx==1.23.2
+onnxscript==0.7.2
+# app test and roadmap PDF
+playwright==1.61.0
+reportlab==5.1.0
+pypdfium2==5.14.0

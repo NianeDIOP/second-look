@@ -1,0 +1,13 @@
+# Allow-list: everything is ignored unless listed below.
+# Competition data and anything derived from it must never be committed.
+/*
+!/.gitignore
+!/.github/
+!/LICENSE
+!/README.md
+!/requirements.txt
+!/app/
+!/src/
+!/tools/
+__pycache__/
+*.pyc
