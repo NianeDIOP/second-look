@@ -9,5 +9,6 @@
 !/app/
 !/src/
 !/tools/
+!/notebooks/
 __pycache__/
 *.pyc

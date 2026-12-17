@@ -30,6 +30,9 @@ The model ranks who needs help first. It does not show that a photo pack speeds 
 
 ## Reproduce
 
+The quickest way is the notebook `notebooks/second_look_model.ipynb`: it rebuilds the photo features, the model, every check and the app's `risk.json`.
+
+
 The competition data is **not** included. Download it from Kaggle into `petfinder-adoption-prediction/`.
 
 ```
