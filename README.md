@@ -4,7 +4,7 @@ Photo packs for the shelter pets most likely to keep waiting. An entry for the K
 
 A model estimates how likely a listing is to still be waiting for an adopter after 100 days. Donors give a US$3 photo pack to the pets most at risk. The pack contains a cropped profile photo, a poster and two posts to share. A ledger shows where every cent goes.
 
-**Live demo:** https://nianediop.github.io/second-look/ (the pets are fictional and payments are simulated)
+**Live demo:** https://second-look-8ru.pages.dev (the pets are fictional and payments are simulated)
 
 ## How it runs
 
