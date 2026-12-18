@@ -70,9 +70,10 @@ def inline(text):
 
 def table_flowable(rows):
     data = [[Paragraph(inline(c.strip()), STYLES["cell"]) for c in r] for r in rows]
-    t = Table(data, repeatRows=1, hAlign="LEFT",
-              colWidths=[w * cm for w in ([5.4, 1.8, 9.8] if len(rows[0]) == 3 else
-                                        [2.6, 2.4, 3.2, 8.8] if "Date" in rows[0][0] else [6.5, 2.0, 4.2, 4.2])])
+    # width follows the text: square root of the longest cell, so long prose
+    # columns get room without crushing short ones; 17 cm in total
+    need = [max(3.4, max(len(r[i].strip()) for r in rows) ** 0.5) for i in range(len(rows[0]))]
+    t = Table(data, repeatRows=1, hAlign="LEFT", colWidths=[17 * cm * n / sum(need) for n in need])
     t.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#dbe8f1")),
         ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#9fb6c6")),

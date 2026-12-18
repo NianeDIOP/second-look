@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Look prompter</title>
+<style>
+@font-face{font-family:Figtree;src:url(../app/fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#101b20;color:#eef4f3;font:18px/1.5 Figtree,system-ui,sans-serif}
+main{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:14px max(3vw,16px)}
+video{width:100%;height:100%;object-fit:contain;background:#000;border-radius:8px;min-height:0}
+#now{font-size:clamp(24px,3vw,38px);line-height:1.35;font-weight:600;min-height:3.2em;max-width:62ch}
+#next{color:#8fa3a6;font-size:18px;margin-top:6px;min-height:1.5em}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;color:#aebcbc;font-size:16px}
+button{font:600 17px Figtree,sans-serif;min-height:44px;padding:8px 20px;border-radius:8px;border:2px solid #6fd3cb;background:#0b7672;color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid #ffd45c;outline-offset:3px}
+#count{font:700 44px Figtree,sans-serif;color:#ffd45c;min-width:1.5em}
+#warn{color:#ffd45c}
+</style>
+</head>
+<body>
+<main>
+  <video id="v" src="../video/second_look_silent.mp4" preload="auto" muted playsinline></video>
+  <div>
+    <div class="bar"><button id="go">Start with a 3 s countdown</button><button id="back">Restart</button><span id="count"></span><span id="pos"></span><span id="warn"></span></div>
+    <p id="now">Press start, wait for the countdown, then read the line in large type.</p>
+    <p id="next"></p>
+  </div>
+</main>
+<script src="../video/timings.js"></script>
+<script>
+{
+  // Same text as docs/VIDEO_SCRIPT.md. Lines inside a scene are spread over its length.
+  const LINES = {
+    "1_hook": ["In past PetFinder.my listings, more than one pet in four was still waiting for a home after a hundred days.",
+               "Second Look helps donors find those pets early, and gives them something concrete to fund."],
+    "2_wall": ["This is the wall. For each pet, a model trained on fifteen thousand past listings estimates the chance of a long wait.",
+               "The pets most at risk come first. These pets are fictional, and every payment in this demo is simulated."],
+    "3_donor": ["A donor chooses Tompok and gives a photo pack for three dollars, with an optional gift for shelters.",
+                "Before paying, they see exactly where each dollar goes.",
+                "The pack is ready at once: a cropped profile photo, an A4 poster, a square post and a story.",
+                "Only the crop and the light change. The animal itself is never retouched, so adopters see the real pet."],
+    "4_check": ["Rescuers can check a listing for free. They add their photos and a few details.",
+                "Everything runs in the browser, so photos never leave the phone.",
+                "The app estimates the risk, suggests which photo to put first, and lists free improvements.",
+                "It also warns when a photo is dark, blurry, or does not match the animal. If the rescuer cannot pay, they can ask a donor."],
+    "5_evidence": ["Does the model really help? Imagine donors can help one pet in five.",
+                   "A random choice finds twenty-eight percent of the pets that will wait over a hundred days. Picking the oldest finds forty.",
+                   "A simple formula finds fifty-three. Our model finds fifty-nine.",
+                   "And its estimates are calibrated: within about one point of reality."],
+    "6_honesty": ["We are also clear about its limits. Pets with more photos wait less, but within the same rescuer the difference almost disappears.",
+                  "So we use the model to choose who to help first, not to promise faster adoption."],
+    "7_ledger": ["Every payment appears in a ledger: shelters, PetFinder.my and card fees, down to the cent.",
+                 "Each pet can receive one pack, and a photo cannot be reused."],
+    "8_cost": ["There is no server and no paid API. The main cost is card fees, which five-pack gifts would cut."],
+    "9_end": ["Second Look. Give a long-stay pet a better first photo."],
+  };
+  const $ = id => document.getElementById(id), v = $("v");
+  const cues = [];
+  if (!window.TIMINGS) $("now").textContent = "video/timings.js is missing: run tools/record_video.py first.";
+  else {
+    for (const t of TIMINGS) {
+      const lines = LINES[t.scene] || [], words = lines.map(l => l.split(" ").length), all = words.reduce((a, b) => a + b, 0);
+      // half a second of air at the start of each scene, then time shared by word count
+      let at = t.start + 0.5;
+      lines.forEach((l, i) => { cues.push({ at, text: l, scene: t.scene }); at += (t.length - 0.9) * words[i] / all; });
+    }
+    if (!TIMINGS.some(t => t.scene === "4_check")) $("warn").textContent = "Scene 4 is not in this video yet.";
+  }
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  let shown = -1;
+  const tick = () => {
+    let i = -1;
+    while (i + 1 < cues.length && cues[i + 1].at <= v.currentTime) i++;
+    if (i !== shown) {
+      shown = i;
+      $("now").textContent = i < 0 ? "…" : cues[i].text;
+      $("next").textContent = cues[i + 1] ? "Next: " + cues[i + 1].text : "";
+    }
+    $("pos").textContent = `${fmt(v.currentTime)} / ${fmt(v.duration || 0)}`;
+    if (!v.paused) requestAnimationFrame(tick);
+  };
+  $("go").onclick = () => {
+    let n = 3;
+    $("count").textContent = n;
+    const timer = setInterval(() => {
+      n--;
+      $("count").textContent = n || "";
+      if (!n) { clearInterval(timer); v.play(); tick(); }
+    }, 1000);
+  };
+  $("back").onclick = () => { v.pause(); v.currentTime = 0; shown = -2; tick(); };
+  v.addEventListener("ended", () => ($("now").textContent = "Done. Stop your recording."));
+  v.addEventListener("loadedmetadata", tick);
+}
+</script>
+</body>
+</html>
